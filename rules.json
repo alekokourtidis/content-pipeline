@@ -1,0 +1,286 @@
+{
+ "version": 11,
+ "rules": [
+  {
+   "id": "no_repeat_frames",
+   "rule": "Never repeat the same frames WITHIN one reel. Reusing a clip in a DIFFERENT reel is fine (Aleko, 16 Nov: 'its fine to reuse clips just not in the same video'). usage_log.json still logs every use.",
+   "added": "2026-11-13"
+  },
+  {
+   "id": "unique_first_frame",
+   "rule": "The first frame of every reel (the intro) must be different from the first frame of every previous reel. Same intro clip is allowed only if it starts at a different, non-overlapping point. Trial variants of one reel each get a different first clip from each other.",
+   "added": "2026-11-13"
+  },
+  {
+   "id": "reject_bad_clips",
+   "rule": "Blurry/dark/shaky PARTS of a clip are trimmed off (best_segment excludes them). Only clips with no usable part go to clips/_rejected/ (not deleted).",
+   "added": "2026-11-13"
+  },
+  {
+   "id": "max_length",
+   "rule": "Reels capped at ~35s (every reference account's 50s+ reels flopped).",
+   "added": "2026-11-13"
+  },
+  {
+   "id": "face_first",
+   "rule": "Face intro is OPTIONAL (changed 15 Nov). A reel can open on a strong on-topic b-roll shot (e.g. olive oil pour). Use a face when the hook is personal (POV, 'what I use').",
+   "added": "2026-11-13"
+  },
+  {
+   "id": "filtered_reuse",
+   "rule": "If a clip must be reused after its segments run out, it may be reused with a visible change: different color grade/filter plus a punch-in crop (>=10%) or mirror flip (never flip shots with readable text/labels). Log the variant in usage_log.json.",
+   "added": "2026-11-13"
+  },
+  {
+   "id": "strip_metadata",
+   "rule": "Every exported reel has ALL metadata wiped: -map_metadata -1 -map_chapters -1 -fflags +bitexact -flags:v +bitexact -flags:a +bitexact, no GPS/location, no creation date, no device model, no encoder tag. Verify with ffprobe after export; fail the export if any tag remains.",
+   "added": "2026-11-13"
+  },
+  {
+   "id": "no_watermarks",
+   "rule": "No app watermarks or other creators' logos ever in an export.",
+   "added": "2026-11-13"
+  },
+  {
+   "id": "unique_clips_per_reel",
+   "rule": "Within one reel every clip is a different file. Exception ONLY for topic-scarce subjects (e.g. honey) where few clips exist: the same file may appear twice using non-overlapping segments, never back to back.",
+   "added": "2026-11-13"
+  },
+  {
+   "id": "not_too_similar",
+   "rule": "No two near-identical shots in a reel (same location + same subject + same angle). Consecutive clips must differ in subject or framing.",
+   "added": "2026-11-13"
+  },
+  {
+   "id": "visual_coherence",
+   "rule": "All clips in a reel come from one visual_world (or a compatible pair). Compatible: alpine+farm, alpine+home-kitchen, farm+home-kitchen, grocery+home-kitchen, tropical(Bali)+tropical-food. Never mix tropical with alpine/farm, and never nightlife/city-night with nature.",
+   "added": "2026-11-13"
+  },
+  {
+   "id": "topic_drives_world",
+   "rule": "The topic picks the world: grocery/labels/processed-food topics -> grocery clips; raw milk/beef/farming -> farm clips; sun/light/water/cold -> alpine/nature; food/meals -> home-kitchen. Intro clip should match the same world.",
+   "added": "2026-11-13"
+  },
+  {
+   "id": "flag_misfits",
+   "rule": "After tagging a batch, report clips that really don't fit the niche (niche_fit 1-2) to Aleko to discuss before using or rejecting.",
+   "added": "2026-11-13"
+  },
+  {
+   "id": "no_verbatim_copy",
+   "rule": "NEVER copy another creator's text word for word. Structure/format can be similar, but every line is rewritten, and push different benefits/angles than the source reel. EXCEPTION: hooks may be copied exactly from analyzed outliers (Aleko OK'd 15 Nov, e.g. wilks.tickle POV hook). Body text is still always rewritten.",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "prefer_motion",
+   "rule": "Avoid static shots where nothing moves (product sitting still, machine idle). Never slow down a static clip to fill time. Prefer clips with action: pouring, stirring, hands, walking, camera movement.",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "no_series_tag_copy",
+   "rule": "Never use '(Ancestral health simplified #N)' or any series tag that mirrors another creator's (frederickhperry uses '(Bioenergetics simplified #N)').",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "font_locked",
+   "rule": "Font = SF Pro Text Bold (normal width, opsz 17, wght 700) + slight black outline, all styles. Aleko picked it 15 Nov from the font sheet.",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "text_position_locked",
+   "rule": "Text is horizontally centered and NEVER moves between clips: the item/title line ends on the same anchor line every slide; descriptions start at the same y.",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "no_bullet_symbol",
+   "rule": "Never use the bullet symbol in any on-screen text. Separate points with spacing.",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "sensible_trim",
+   "rule": "Every segment must make sense on its own: no camera-setup frames, no reaching for the phone, no half-actions. Intro must show the full action (e.g. him actually drinking, not just the glass). Check a trim strip (tools/strips.py) before rendering. First pass: tools/autotrim.py suggests the steadiest/sharpest window; then confirm visually with tools/strips.py.",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "intro_matches_topic",
+   "rule": "Intro clip must relate to the topic: honey reel opens on him eating honeycomb/honey; olive oil opens on olive oil. B-roll with him in it is good when it fits the subject. ALWAYS pick the single best-fitting first clip by looking (honey reel = him eating honeycomb). Keep the hook's text/stickers off his face.",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "wilks_intro_outro",
+   "rule": "Tour/list reels copy wilks.tickle's intro and outro lines exactly. Outro is always a clip of Aleko.",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "no_ai_phrasing",
+   "rule": "No 'X, not Y' constructions, no vague poetic lines ('sweet the way it used to come'), no 'Thanks for watching'. Use ancestral keywords instead: local, pasture-raised, grass-fed, raw, organic, seed-oil-free, etc. Tour descriptions: wilks did item names only, so default to a keyword-rich item name and no sub line.",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "dense_text",
+   "rule": "Fact reels carry more info per slide like frederick (2 points, 1-2 lines each, claim + mechanism).",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "stickers_never_reused",
+   "rule": "A sticker is used in at most one reel (stickers/used.json). Never use the cutout of his own honey jar. Diagrams/molecules/anatomy from the internet are encouraged.",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "hooks_from_niche",
+   "rule": "Hooks must follow patterns from analyzed outliers (learn/hooks.json), not invented.",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "stickers_match_text",
+   "rule": "HARD: every sticker in a collage must directly show what that slide's text says (study mentions sleep -> sleep/kiwi/study card, NOT a random molecule like serotonin). If no sticker matches, use a study card or fewer stickers. Zero loose/decorative items.",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "sticker_product_only",
+   "rule": "Stickers show only the product/object: no hands, people, or background scenes. Groups of the same product are fine.",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "sunniest_intro",
+   "rule": "For sun/light topics the intro is the clip where Aleko's face is MOST in direct sun. Pick it by looking, not by order.",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "mixed_locations",
+   "rule": "Don't build a reel from one shoot/location. Background clips must come from 3+ different locations/days (still visually compatible).",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "study_rooted",
+   "rule": "Fact reels cite real studies (year + who/where + number) on every info slide. Dense: 2 points per slide.",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "clean_stickers",
+   "rule": "No jagged/badly cut stickers. Every sticker must directly show the slide's claim (study card, chart of the finding, exact molecule/organ). If nothing in the library matches cleanly, make a clean study card or chart instead of forcing a loose one. Style = frederickhperry clusters: 3-4 overlapping cutouts per slide (study card + molecule + product/organ), built with tools/fred_collage.py, big (~full width, a third of the frame tall). Never one lone sticker.",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "one_argument",
+   "rule": "Fact reels are ONE argument like frederickhperry: hook claim -> why (the gap/problem) -> mechanism -> proof (study woven into the sentence) -> what to do. Never a list of unrelated studies. ~40-55 words per slide, 2 dense points, slides ~5-6s.",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "face_sparingly",
+   "rule": "Aleko's face appears AT MOST twice per reel: once at the start (hook) and once at the end (outro). Every middle slide is b-roll without him. For sun shots use a sky/tree corner crop of his selfie clips as a 'still'.",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "calm_motion",
+   "rule": "NO stills / frame zooms ever. NO vidstab, minterpolate or blending. Every clip segment >= 3.0s on screen. Speed between 0.8 and 1.0 only (never slower than 0.8x). No short 1-2s filler clips. If a slide needs more time, use a second real clip of >= 3s. Default speed 1.0; only slow a fast whip-pan clip, and then 0.9. UPDATE 16 Nov: the 3s minimum is a general guideline only, never a blocker (Aleko).",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "one_world_per_reel",
+   "rule": "Pick ONE cohesive look per reel (season, light, place) e.g. autumn/sunrise for a winter-sun reel. Outro clip must match that world (never a Bali clip in a non-Bali reel).",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "fred_structure",
+   "rule": "Model frederickhperry: 3-5 clips per ~33s reel. Hook clip (~3s), then 2-3 LONG clips (7-14s) that each carry 2-3 text slides (text changes, background keeps playing), outro text over the end of the last clip. Never a new clip per slide.",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "coherent_collages",
+   "rule": "Collages use ONE visual style: realistic photo cutouts (stickers/library/stock) + study cards + 3D molecules. No mixing grey engravings/cartoons/paintings in. Each cluster matches the slide text AND what's on screen.",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "face_clip_order",
+   "rule": "If the hook and another clip are basically the same shot of Aleko (e.g. eating the same fruit), the second one goes LAST, never in the middle. Practical 'how to eat it' tips go second to last.",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "one_paragraph_per_clip",
+   "rule": "Two text paragraphs per clip (16 Nov update, replaces 'one paragraph'). Fewer clips, each held longer (5-7s, speed 0.8-1.0). Never two separate text slides over one clip.",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "story_arc",
+   "rule": "Every fact reel is a STORY with a conclusion (copy the outliers): provocative hook claim -> villain/what most people do -> surprising proof -> why it works -> hidden bonus most people miss -> conclusive payoff line that answers the hook + 'Follow for part 2'. Never a list of disconnected facts.",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "ancestral_lens",
+   "rule": "Every reel must teach something interesting THROUGH ANCESTRAL HEALTH: how traditional/hunter-gatherer people used it, what history shows, why modern versions fall short, and what to do. Facts alone are not enough.",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "busy_clip_light",
+   "rule": "Busy/cluttered clips (market tables, crowded shelves) get ONE short line (<15 words) and NO stickers/diagrams.",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "his_voice",
+   "rule": "Script must pass ~/alekocontentvoice/00-SCRIPT-RULES.md BEFORE showing him: 100-130 words total, complete sentences, plain 5th-grade words, no journal names, 'we' for the shared condition / 'you' for instructions, imperial units, payoff last and laddered to the mission (we were sold the modern swap). Banned AI tells: 'The catch:', 'Here's why it works', 'So skip...', announce lines.",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "takeaway_and_cta",
+   "rule": "Ending = a plain fact from the script, NO lead-in phrase. Banned: 'The point is', 'If we can learn anything', 'The catch', 'X was the fast fuel', any vague summary phrase. Then 'Follow for more ancestral health' (never 'simplified').",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "cite_real_papers",
+   "rule": "Every study claim shows (1) a paper card built by tools/paper_card.py from REAL PubMed metadata with a highlighted quote that must exist verbatim in the abstract, and (2) a small source line under the text (sub: 'Author et al., Journal, Year'). Claims not backed by the abstract get cut. PubMed blocks headless screenshots; don't try to bypass the bot check.",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "one_or_two_studies",
+   "rule": "Max 1-2 studies per reel. Build ONE clear point/argument around them (setup -> the study explained in depth -> what it means -> payoff that answers the hook). More text per slide explaining the study, not 3 unrelated findings glued by a claim.",
+   "added": "2026-11-15"
+  },
+  {
+   "id": "source_line_once",
+   "rule": "Study source line (sub) appears under ONE clip only, where the paper card is introduced; later clips can show stat cards but no repeated source line.",
+   "added": "2026-11-16"
+  },
+  {
+   "id": "no_vague_phrases",
+   "rule": "No vague summary phrasing anywhere ('the point is', 'the fast fuel was honey', 'the truth is X'). Every sentence states a concrete fact, number, person, place or action.",
+   "added": "2026-11-16"
+  },
+  {
+   "id": "layout_cards_text",
+   "rule": "Text ALWAYS centered block at anchor 0.54, narrow column width 0.70 (dense, vertical, not wide). 'center': true. Cards w 0.66, max_h 0.21, right above text ('above_text': true, gap 0.025). Hook too. NO separate follow/CTA clip at the end (16 Nov: felt random). EXCEPTION: hook slide matches r013 sun hook (big collage w0.96 max_h0.32 at y0.2, title anchor 0.42, width 0.80).",
+   "added": "2026-11-16"
+  },
+  {
+   "id": "changes_apply_to_all",
+   "rule": "Any change he asks for on one reel applies to ALL reels (hook slide included), except ones he explicitly excludes (honey r002b on hold 16 Nov).",
+   "added": "2026-11-16"
+  },
+  {
+   "id": "storytelling_not_colloquial",
+   "rule": "Tell it like a story (who, when, what they did, what happened). No odd colloquial phrasings like 'their melatonin also ran 90 minutes shorter'. Plain, complete, natural sentences. Test every line: would a stranger with ZERO context understand it on its own? Name the group ('the room light group') instead of 'their'; define terms (melatonin) the first time.",
+   "added": "2026-11-16"
+  },
+  {
+   "id": "trial_variants",
+   "rule": "Each approved reel gets 3 trial variants (tools/make_variants.py) that differ in: opening hook clip, body clip ORDER, a slight color filter (never dramatic), baked-in licensed music (not every song has to differ), and SLIGHT changes to the hook title wording and diagrams (swap an alternate collage or resize a touch). Same facts and body text. List reels: shuffle item order and renumber. Variants share 'family'. Never upload two identical files. Never royalty-free music. Do not auto-graduate trials. (16 Nov update)",
+   "added": "2026-11-16",
+   "updated": "2026-11-16"
+  },
+  {
+   "id": "one_study_default",
+   "rule": "Default ONE study per reel (16 Nov: 'why quote 2 papers instead of 1'). Narrative must support ancestral health: ancestors did X for all of history -> modern system replaced it (indoors, pills) -> study proves the old way. Never include caveats that undercut the narrative (e.g. skin cancer). When remaking a reel, KEEP graphics he already approved unless told otherwise.",
+   "added": "2026-11-16"
+  },
+  {
+   "id": "list_item_why",
+   "rule": "List reels: every item name gets ONE short line under it saying WHY it's healthy, ancestral-leaning (e.g. bird song clock -> humans woke to birds, not alarms). Text never over his face.",
+   "added": "2026-11-16"
+  },
+  {
+   "id": "photos_to_draft_only",
+   "rule": "Final approved reels go to Photos album 'to draft' only. If not accessible, don't import anywhere.",
+   "added": "2026-11-16"
+  }
+ ]
+}
